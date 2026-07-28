@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
+import '../history/history_screen.dart';
+import '../settings/settings_screen.dart';
+
+
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -28,7 +32,12 @@ class AppDrawer extends StatelessWidget {
                 label: 'سجل الفحوصات',
                 badge: '١٢',
                 active: true,
-                onTap: () => _closeAndSnack(context, 'سجل الفحوصات — قيد الإنشاء'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const HistoryScreen()),
+                  );
+                },
               ),
               _menuItem(
                 icon: Icons.description_outlined,
@@ -43,7 +52,12 @@ class AppDrawer extends StatelessWidget {
               _menuItem(
                 icon: Icons.settings_outlined,
                 label: 'الإعدادات',
-                onTap: () => _closeAndSnack(context, 'الإعدادات — قيد الإنشاء'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                  );
+                },
               ),
               const Spacer(),
               _buildShareCard(context),

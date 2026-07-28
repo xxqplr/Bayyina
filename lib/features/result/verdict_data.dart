@@ -122,3 +122,84 @@ final sampleFalseVerdict = VerdictData(
     ),
   ],
 );
+
+final sampleTrueVerdict = VerdictData(
+  type: VerdictType.trueVerdict,
+  confidencePercent: 91,
+  referenceCount: 3,
+  riskLabel: 'منخفض',
+  riskBarsFilled: 1,
+  claimText: '«شرب الماء الكافي يوميًا يساعد على تنظيم ضغط الدم»',
+  scienceExplanation:
+      'هذا الادعاء يتوافق مع الأدلة العلمية المتاحة. الجفاف المزمن يرتبط بارتفاع طفيف في '
+      'ضغط الدم عبر تأثيره على حجم الدم ولزوجته، وشرب كمية كافية من الماء يدعم الوظائف '
+      'الكلوية والدورة الدموية بشكل عام.',
+  bulletPoints: const [
+    'لا يوجد تعارض مع حالتك الصحية المسجّلة.',
+    'هذا لا يغني عن أدوية ضغط الدم الموصوفة لك.',
+  ],
+  references: const [
+    ReferenceItem(
+      badge: 'WHO',
+      title: 'إرشادات الترطيب والصحة القلبية الوعائية',
+      source: 'منظمة الصحة العالمية · ٢٠٢٣',
+    ),
+    ReferenceItem(
+      badge: 'PM',
+      title: 'Hydration status and blood pressure regulation',
+      source: 'PubMed · ٢٠٢٢ · مراجعة',
+    ),
+  ],
+);
+
+final sampleMisleadingVerdict = VerdictData(
+  type: VerdictType.misleading,
+  confidencePercent: 78,
+  referenceCount: 5,
+  riskLabel: 'متوسط',
+  riskBarsFilled: 2,
+  warningTitle: 'لا تستبدل دواءك بمكمّل غذائي',
+  warningBody:
+      'أنت مسجّل لدينا بـ ارتفاع ضغط الدم. الزنك قد يدعم مناعة عامة لكنه ليس بديلاً '
+      'عن علاجك الحالي، والمبالغة في جرعاته قد تتعارض مع أدوية أخرى تتناولها.',
+  claimText: '«الزنك يقوّي المناعة بنسبة ٩٠٪ ويمنع نزلات البرد نهائياً»',
+  scienceExplanation:
+      'للزنك دور مدعوم علميًا في تقصير مدة نزلات البرد عند تناوله خلال أول ٢٤ ساعة من '
+      'الأعراض، لكن رقم «٩٠٪» ووصف «يمنع نهائياً» لا يستندان إلى أي دراسة منشورة، وهما '
+      'مبالغة تسويقية أُضيفت لادعاء له أصل علمي محدود.',
+  bulletPoints: const [
+    'النسبة المذكورة (٩٠٪) غير موجودة في أي مصدر علمي.',
+    'التأثير الموثّق هو تقصير مدة المرض، وليس الوقاية الكاملة منه.',
+  ],
+  references: const [
+    ReferenceItem(
+      badge: 'Cochrane',
+      title: 'Zinc for the common cold',
+      source: 'Cochrane Review · ٢٠٢١ · مراجعة منهجية',
+    ),
+  ],
+);
+
+final sampleNotEnoughEvidenceVerdict = VerdictData(
+  type: VerdictType.notEnoughEvidence,
+  confidencePercent: 41,
+  referenceCount: 1,
+  riskLabel: 'غير محدد',
+  riskBarsFilled: 2,
+  claimText: '«خل التفاح قبل النوم يساعد على حرق دهون البطن»',
+  scienceExplanation:
+      'الدراسات المتوفرة حول خل التفاح وحرق الدهون الموضعي محدودة العدد وصغيرة الحجم، '
+      'ولا توجد بيانات كافية لتأكيد أو نفي هذا الادعاء بثقة. عدم وجود دليل كافٍ لا يعني '
+      'أن الادعاء صحيح.',
+  bulletPoints: const [
+    'لا توجد تجارب سريرية كبيرة وموثوقة حول هذا الادعاء تحديدًا.',
+    '«حرق دهون موضعي» مفهوم غير مدعوم علميًا بشكل عام.',
+  ],
+  references: const [
+    ReferenceItem(
+      badge: 'PM',
+      title: 'Apple cider vinegar and body weight — a small pilot study',
+      source: 'PubMed · ٢٠١٨ · دراسة استطلاعية صغيرة',
+    ),
+  ],
+);

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import 'verifying_screen.dart';
 import '../menu/app_drawer.dart';
+import '../history/history_screen.dart';
+import '../settings/settings_screen.dart';
 
 
 
@@ -45,13 +47,13 @@ class _ClaimCheckScreenState extends State<ClaimCheckScreen> {
   }
 
   void _tabTapped(int i) {
-    setState(() => _bottomTab = i);
-    if (i != 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('هذه الشاشة قيد الإنشاء')),
-      );
-    }
-  }
+  if (i == 0) return; // already on this screen
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => i == 1 ? const HistoryScreen() : const SettingsScreen(),
+    ),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
