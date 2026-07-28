@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
+import '../auth/auth_screen.dart';
 
 class _OnboardData {
   final String step;
@@ -56,11 +57,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int _index = 0;
 
   void _next() {
-    if (_index == _pages.length - 1) {
-      // Last slide — for now just prove navigation works.
-      // We'll point this at the real login screen once it exists.
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('التالي: شاشة تسجيل الدخول')),
+    if (_index == _pages.length - 1)  {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const AuthScreen()),
       );
       return;
     }
