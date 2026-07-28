@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import 'verifying_screen.dart';
+import '../menu/app_drawer.dart';
+
+
 
 enum _InputMethod { text, link, image }
 
@@ -8,9 +11,11 @@ class ClaimCheckScreen extends StatefulWidget {
   const ClaimCheckScreen({super.key});
 
   @override
+  
   State<ClaimCheckScreen> createState() => _ClaimCheckScreenState();
 }
 
+final _scaffoldKey = GlobalKey<ScaffoldState>();
 class _ClaimCheckScreenState extends State<ClaimCheckScreen> {
   _InputMethod _method = _InputMethod.text;
   final _claimController = TextEditingController(
@@ -51,6 +56,8 @@ class _ClaimCheckScreenState extends State<ClaimCheckScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: _scaffoldKey,
+      drawer: const AppDrawer(),
       body: SafeArea(
         child: Column(
           children: [
@@ -89,11 +96,11 @@ class _ClaimCheckScreenState extends State<ClaimCheckScreen> {
       padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
       child: Row(
         children: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.menu_rounded, color: AppColors.ink),
-          ),
-          const Spacer(),
+                IconButton(
+        onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+        icon: const Icon(Icons.menu_rounded, color: AppColors.ink),
+      ),
+                const Spacer(),
           Image.asset('assets/images/bayyinah_logo_icon.png', width: 30),
           const SizedBox(width: 8),
           const Text('بيّنة',
