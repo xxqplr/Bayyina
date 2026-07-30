@@ -47,7 +47,7 @@ class HistoryScreen extends StatelessWidget {
               child: ListView.separated(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
                 itemCount: entries.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                separatorBuilder: (_, _) => const SizedBox(height: 10),
                 itemBuilder: (context, i) => _buildEntryCard(context, entries[i]),
               ),
             ),

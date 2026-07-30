@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
-import '../auth/auth_screen.dart';
+import '../auth/login_screen.dart';
 
 class _OnboardData {
   final String step;
@@ -59,7 +59,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _next() {
     if (_index == _pages.length - 1)  {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const AuthScreen()),
+        MaterialPageRoute(builder: (_) => const LoginScreen()),
       );
       return;
     }

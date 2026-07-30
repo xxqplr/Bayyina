@@ -2,7 +2,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 
 class ApiService {
-  static const String baseUrl = "http://127.0.0.1:8000/api/";
+  static const String baseUrl = "http://127.0.0.1:8000/api";
 Future<Map<String, dynamic>> post(
   String endpoint,
    Map<String, dynamic> body)
@@ -47,10 +47,9 @@ Future<Map<String, dynamic>> get(String endpoint) async {
 Map<String, dynamic> _processResponse(http.Response response) {
 
     final data = jsonDecode(response.body);
-
+    data['status_code'] = response.statusCode;
     if (response.statusCode >= 200 &&
         response.statusCode < 300) {
-
       return data;
     }
 

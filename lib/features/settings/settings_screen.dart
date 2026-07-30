@@ -55,7 +55,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       label: 'الإشعارات',
                       trailing: Switch(
                         value: _notificationsOn,
-                        activeColor: AppColors.teal,
+                        activeThumbColor: AppColors.teal,
                         onChanged: (v) => setState(() => _notificationsOn = v),
                       ),
                     ),
@@ -64,7 +64,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       label: 'الوضع الليلي',
                       trailing: Switch(
                         value: _darkModeOn,
-                        activeColor: AppColors.teal,
+                        activeThumbColor: AppColors.teal,
                         onChanged: (v) {
                           setState(() => _darkModeOn = v);
                           ScaffoldMessenger.of(context).showSnackBar(

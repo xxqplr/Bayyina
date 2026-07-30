@@ -24,7 +24,7 @@ class _ClaimCheckScreenState extends State<ClaimCheckScreen> {
     text:
         'مغلي القرفة مع العسل على الريق يعالج السكري نهائياً ويغنيك عن الأنسولين، جرّبه شهر وشوف النتيجة…',
   );
-  int _bottomTab = 0;
+  final int _bottomTab = 0;
 
   @override
   void dispose() {
