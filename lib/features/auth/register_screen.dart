@@ -3,6 +3,10 @@ import '../../core/theme/app_colors.dart';
 import '../health_profile/health_profile_screen.dart';
 import 'widgets/auth_form_fields.dart';
 import '/service/auth_service.dart';
+import '../../session.dart';
+
+
+
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -42,7 +46,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return 3;
   }
 
-  void _register() async {
+
+
+
+// OLD REGISTER FUNCTION
+
+/*  void _register() async {
     if (!_agreedToTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('يجب الموافقة على الشروط أولاً')),
@@ -64,6 +73,56 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ).push(MaterialPageRoute(builder: (_) => const HealthProfileScreen()));
     }
   }
+*/
+
+
+//NEW REGISTER FUNCTION
+void _register() async {
+  if (!_agreedToTerms) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('يجب الموافقة على الشروط أولاً')),
+    );
+    return;
+  }
+
+  try {
+    final response = await AuthService().register(
+      firstName: _firstName.text.trim(),
+      lastName: _lastName.text.trim(),
+      username: _firstName.text.trim() + _lastName.text.trim(),
+      email: _email.text.trim(),
+      password: _password.text,
+      confirmPassword: _confirmPassword.text,
+    );
+
+    if (response['status_code'] == 201) {
+      Session().loginAs(
+        token: response['token']?.toString() ?? '',
+        userId: response['user_id']?.toString() ?? '',
+      );
+
+      if (!mounted) return;
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const HealthProfileScreen()),
+      );
+    } else {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(response['message']?.toString() ?? 'فشل إنشاء الحساب')),
+      );
+    }
+  } catch (e) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تعذر إنشاء الحساب، تحقق من اتصالك')),
+    );
+  }
+}
+
+
+
+
+
 
   @override
   Widget build(BuildContext context) {

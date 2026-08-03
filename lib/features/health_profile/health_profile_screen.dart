@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../claim_check/claim_check_screen.dart';
+import '../../session.dart';
+import '../../service/health_service.dart';
 
 class _Condition {
   final String id;
@@ -18,6 +20,20 @@ const _allConditions = [
   _Condition('asthma', 'الربو', Icons.air),
   _Condition('kidney', 'أمراض الكلى', Icons.waves_outlined),
   _Condition('heart', 'القلب والشرايين', Icons.monitor_heart_outlined),
+  //_Condition('diabetes', 'السكري', Icons.water_drop_outlined),
+  //_Condition('blood_pressure', 'ضغط الدم', Icons.favorite_border),
+  _Condition('cholesterol', 'ارتفاع الكوليسترول', Icons.opacity_outlined),
+  //_Condition('thyroid', 'الغدة الدرقية', Icons.local_fire_department_outlined),
+  //_Condition('asthma', 'الربو', Icons.air),
+  //_Condition('heart', 'القلب والشرايين', Icons.monitor_heart_outlined),
+  //_Condition('kidney', 'أمراض الكلى', Icons.waves_outlined),
+  _Condition('liver', 'أمراض الكبد', Icons.biotech_outlined),
+  _Condition('anemia', 'فقر الدم', Icons.bloodtype_outlined),
+  _Condition('epilepsy', 'الصرع', Icons.bolt_outlined),
+  _Condition('osteoporosis', 'هشاشة العظام', Icons.accessibility_new_outlined),
+  _Condition('allergies', 'الحساسية', Icons.grass_outlined),
+  _Condition('cancer', 'السرطان', Icons.healing_outlined),
+  _Condition('autoimmune', 'أمراض المناعة الذاتية', Icons.shield_outlined),
 ];
 
 class HealthProfileScreen extends StatefulWidget {
@@ -379,7 +395,16 @@ class _HealthProfileScreenState extends State<HealthProfileScreen> {
     );
   }
 
-  void _goNext() {
+ void _goNext() async {
+  if (!Session().isGuest) {
+    try {
+      await HealthService().saveHealthProfile(_selectedIds.toList());
+    } catch (e) {
+      debugPrint('saveHealthProfile placeholder failed (expected until backend endpoint exists): $e');
+    }
+  }
+
+  if (!mounted) return;
   Navigator.of(context).push(
     MaterialPageRoute(builder: (_) => const ClaimCheckScreen()),
   );

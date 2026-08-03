@@ -4,6 +4,9 @@ import '../health_profile/health_profile_screen.dart';
 import 'register_screen.dart';
 import 'widgets/auth_form_fields.dart';
 import '/service/auth_service.dart';
+import '../../session.dart';
+
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -22,8 +25,8 @@ class _LoginScreenState extends State<LoginScreen> {
     _password.dispose();
     super.dispose();
   }
-
-  void _login()async
+//ORIGNAL LOGIN FUNCTION
+ /* void _login()async
   {
     
      final response=await AuthService().login(_email.text, _password.text);
@@ -36,12 +39,56 @@ class _LoginScreenState extends State<LoginScreen> {
     // TODO:else send message for user
    
   }
+  */
 
-  void _continueAsGuest() {
+//NEW LOGIN FUNCTION
+void _login() async {
+  try {
+    final response = await AuthService().login(_email.text.trim(), _password.text);
+    final statusCode = response['status_code'];
+
+    if (statusCode == 200) {
+      // TODO (backend): confirm exact key names Django returns for the
+      // auth token and user id, then fix these two lines to match.
+      Session().loginAs(
+        token: response['token']?.toString() ?? '',
+        userId: response['user_id']?.toString() ?? '',
+      );
+
+      if (!mounted) return;
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const HealthProfileScreen()),
+      );
+    } else {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(response['message']?.toString() ?? 'فشل تسجيل الدخول')),
+      );
+    }
+  } catch (e) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تعذر تسجيل الدخول، تحقق من اتصالك')),
+    );
+  }
+}
+
+
+// OLD GUEST FUNCTION
+  /* void _continueAsGuest() {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => const HealthProfileScreen()),
     );
-  }
+  } */
+ 
+
+ // NEW GUEST FUNCTION
+ void _continueAsGuest() {
+  Session().continueAsGuest();
+  Navigator.of(context).push(
+    MaterialPageRoute(builder: (_) => const HealthProfileScreen()),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
