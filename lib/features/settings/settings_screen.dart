@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../health_profile/health_profile_screen.dart';
-
+import '../../theme_controller.dart';
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -13,7 +13,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // Local-only for now — flip these to real state (SharedPreferences,
   // a settings provider, etc.) once you wire up persistence.
   bool _notificationsOn = true;
-  bool _darkModeOn = false;
+  
 
   @override
   Widget build(BuildContext context) {
@@ -60,20 +60,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                     _settingsTile(
-                      icon: Icons.dark_mode_outlined,
-                      label: 'الوضع الليلي',
-                      trailing: Switch(
-                        value: _darkModeOn,
-                        activeThumbColor: AppColors.teal,
-                        onChanged: (v) {
-                          setState(() => _darkModeOn = v);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text('التبديل الفعلي للثيم يحتاج ربطًا لاحقًا')),
-                          );
-                        },
-                      ),
-                    ),
+  icon: Icons.dark_mode_outlined,
+  label: 'الوضع الليلي',
+  trailing: ValueListenableBuilder<ThemeMode>(
+    valueListenable: themeModeNotifier,
+    builder: (context, mode, _) {
+      return Switch(
+        value: mode == ThemeMode.dark,
+        activeColor: AppColors.teal,
+        onChanged: (v) {
+          themeModeNotifier.value = v ? ThemeMode.dark : ThemeMode.light;
+        },
+      );
+    },
+  ),
+),
                   ]),
                   const SizedBox(height: 22),
                   _sectionLabel('عام'),

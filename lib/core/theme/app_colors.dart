@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
+  static const darkSurface = Color(0xFF16394B);
+  static const darkBorder = Color(0xFF1E4B62);
+  
   static const ink = Color(0xFF123A50);
   static const inkDeep = Color(0xFF0B2635);
   static const inkSoft = Color(0xFF3E5D6E);

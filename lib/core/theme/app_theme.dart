@@ -7,6 +7,45 @@ import 'app_colors.dart';
 class AppTheme {
   AppTheme._();
 
+static ThemeData get dark {
+    final base = ThemeData.dark();
+
+    return base.copyWith(
+      useMaterial3: true,
+      scaffoldBackgroundColor: AppColors.inkDeep,
+      colorScheme: base.colorScheme.copyWith(
+        primary: AppColors.teal,
+        secondary: AppColors.tealDeep,
+        surface: AppColors.darkSurface,
+      ),
+      textTheme: GoogleFonts.ibmPlexSansArabicTextTheme(base.textTheme)
+          .copyWith(
+        headlineLarge: GoogleFonts.readexPro(
+          fontSize: 27,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
+        ),
+        titleMedium: GoogleFonts.readexPro(
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
+        ),
+        bodyMedium: GoogleFonts.ibmPlexSansArabic(
+          fontSize: 14.5,
+          height: 1.9,
+          color: const Color(0xFFB9CEDA),
+        ),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.inkDeep,
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
+    );
+  }
+
+
+
   static ThemeData get light {
     final base = ThemeData.light();
 

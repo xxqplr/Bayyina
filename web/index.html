@@ -24,23 +24,72 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="bayyinah">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>bayyinah</title>
   <link rel="manifest" href="manifest.json">
+
+  
+  <style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    background: #0B2635;
+  }
+
+  #page-bg {
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #flutter_host {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Desktop / tablet: show the app inside a phone-shaped frame */
+  @media (min-width: 701px) {
+    #phone-frame {
+      width: 390px;
+      height: 844px;
+      border-radius: 44px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      border: 8px solid #111;
+    }
+  }
+
+  /* Actual phones: no frame, fill the real screen exactly like a normal app */
+  @media (max-width: 700px) {
+    #page-bg {
+      display: block;
+    }
+    #phone-frame {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+    }
+  }
+</style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="page-bg">
+    <div id="phone-frame">
+      <div id="flutter_host"></div>
+    </div>
+  </div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
